@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://docsnap-web.pages.dev/sitemap.xml

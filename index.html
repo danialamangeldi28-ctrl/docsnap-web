@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocSnap — Markdown &amp; Mermaid to Word (.docx) &amp; Zero-Chromium PDF for VS Code &amp; Cursor</title>
+  <meta name="description" content="Export Markdown (.md) and Mermaid diagrams to editable Word (.docx), Zero-Chromium PDF, and standalone HTML directly inside VS Code, Cursor, Windsurf, and VSCodium — 100% offline." />
+  <link rel="canonical" href="https://docsnap-web.pages.dev/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <meta property="og:title" content="DocSnap — Markdown &amp; Mermaid to Word (.docx) &amp; Zero-Chromium PDF" />
+  <meta property="og:description" content="Skip Chromium download errors and Pandoc setup. Export Markdown &amp; Mermaid diagrams to native Word (.docx) &amp; PDF inside VS Code &amp; Open VSX." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://docsnap-web.pages.dev/" />
+  <meta property="og:image" content="https://docsnap-web.pages.dev/assets/og-cover-1200x630.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DocSnap",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Windows, Linux (VS Code, Cursor, Windsurf, VSCodium)",
+    "url": "https://docsnap-web.pages.dev/",
+    "offers": {
+      "@type": "Offer",
+      "price": "15.00",
+      "priceCurrency": "USD"
+    },
+    "description": "Export Markdown and Mermaid diagrams to editable Word (.docx), Zero-Chromium PDF, and standalone HTML locally inside VS Code and Open VSX editors."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #100d09;
+      --surface: #19140f;
+      --surface-2: #241d15;
+      --border: rgba(245, 158, 11, 0.24);
+      --text: #faf6f0;
+      --muted: #b5aa9c;
+      --accent: #f59e0b;
+      --accent-2: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 18% 0%, rgba(245, 158, 11, 0.16), transparent 46%),
+                  radial-gradient(circle at 86% 24%, rgba(217, 119, 6, 0.12), transparent 42%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--text); }
+    .brand-badge { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #f59e0b, #d97706); display: grid; place-items: center; font-weight: 900; color: #fff; }
+    nav { display: flex; gap: 20px; align-items: center; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 66px 0 52px; text-align: center; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); border: 1px solid var(--border); color: #fcd34d; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 18px; font-weight: 850; }
+    .grad { background: linear-gradient(90deg, #fbbf24, #fde68a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.12s, filter 0.12s; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .hero-img { width: 100%; max-width: 960px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55); }
+
+    section { padding: 54px 0; }
+    h2 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 10px; text-align: center; }
+    .sec-sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 22px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; color: #fcd34d; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 780px; margin: 0 auto; }
+    .price-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 28px; }
+    .price-card.pro { border-color: var(--accent); background: linear-gradient(180deg, rgba(245,158,11,0.12), var(--surface)); }
+    .price-num { font-size: 40px; font-weight: 850; margin: 10px 0 4px; }
+    .price-list { list-style: none; margin: 18px 0 22px; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; color: var(--muted); }
+    .price-list li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 13.5px; }
+    footer a { color: #fcd34d; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/"><span class="brand-badge">D</span><span>DocSnap</span></a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill">VS Code Marketplace &amp; Open VSX (Cursor · Windsurf · VSCodium)</div>
+        <h1>Markdown &amp; Mermaid to <span class="grad">Word (.docx) &amp; PDF</span> — Zero Chromium</h1>
+        <p class="lead">
+          Never see "Chromium or Chrome does not exist!" again. Export clean editable Word (.docx), styled PDFs, and standalone HTML directly from VS Code and Cursor — 100% offline.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://danialama.gumroad.com/l/rpqhss" target="_blank" rel="noopener">Get Lifetime Pro — $15 Once ↗</a>
+          <a class="btn btn-secondary" href="https://marketplace.visualstudio.com/items?itemName=danialama.docsnap" target="_blank" rel="noopener">VS Code Marketplace ↗</a>
+          <a class="btn btn-secondary" href="https://open-vsx.org/extension/danialama/docsnap" target="_blank" rel="noopener">Open VSX (Cursor / Windsurf) ↗</a>
+        </div>
+        <img class="hero-img" src="/assets/hero-cover-1920x1080.png" alt="DocSnap Markdown and Mermaid to Word and PDF exporter" />
+      </section>
+
+      <section id="features">
+        <h2>Zero Pandoc. Zero Chromium. Instant Client-Ready Docs.</h2>
+        <p class="sec-sub">Built for developers, tech writers, and product managers shipping specs, READMEs, and AI-drafted reports.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Native Editable Word (.docx)</h3>
+            <p>Generates real OOXML Word documents with headings, code blocks, GFM tables, callouts, clickable links, page numbers, and embedded Mermaid PNGs.</p>
+          </div>
+          <div class="card">
+            <h3>Zero-Chromium PDF Engine</h3>
+            <p>Never downloads 170 MB browsers or breaks behind corporate firewalls. Full Unicode (Cyrillic, CJK, Emojis) + clickable PDF link annotations.</p>
+          </div>
+          <div class="card">
+            <h3>Built-In Offline Mermaid</h3>
+            <p>Natively renders flowcharts, sequence diagrams, and pie charts offline inside your live preview, Word (.docx), PDF, and HTML exports.</p>
+          </div>
+          <div class="card">
+            <h3>4 Publication Themes</h3>
+            <p>Switch cleanly between Executive, Technical Spec, Academic Serif, and Minimal Clean layouts with live split-pane preview.</p>
+          </div>
+          <div class="card">
+            <h3>Batch Folder Merge</h3>
+            <p>Right-click any folder of Markdown docs to merge all `.md` files into a single cohesive Word (`.docx`) report with page breaks &amp; TOC.</p>
+          </div>
+          <div class="card">
+            <h3>100% Local &amp; Private</h3>
+            <p>Zero npm supply-chain dependencies, zero telemetry, zero cloud servers. Confidential specs never leave your computer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Pay Once. Publish Forever.</h2>
+        <p class="sec-sub">Free forever for live preview, HTML export &amp; 2-page DOCX/PDF. Unlock everything for $15 once.</p>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Free Forever</h3>
+            <div class="price-num">$0</div>
+            <p style="color:var(--muted); font-size:13.5px;">For quick READMEs &amp; previews</p>
+            <ul class="price-list">
+              <li>Live Split-Pane Preview + Offline Mermaid</li>
+              <li>Unlimited Standalone HTML (`.html`) export</li>
+              <li>Editable Word (`.docx`) up to ~2 pages</li>
+              <li>Zero-Chromium PDF (`.pdf`) up to 2 pages</li>
+              <li>Executive business theme included</li>
+            </ul>
+            <a class="btn btn-secondary" style="width:100%; justify-content:center;" href="https://marketplace.visualstudio.com/items?itemName=danialama.docsnap" target="_blank" rel="noopener">Install Free Extension</a>
+          </div>
+          <div class="price-card pro">
+            <h3>Pro Lifetime</h3>
+            <div class="price-num">$15 <span style="font-size:15px; color:var(--muted); font-weight:500;">one-time</span></div>
+            <p style="color:var(--muted); font-size:13.5px;">Works across VS Code, Cursor &amp; Windsurf</p>
+            <ul class="price-list">
+              <li>Unlimited pages in Word (`.docx`) &amp; PDF</li>
+              <li>All 4 Business Themes (Executive, Tech, Academic, Minimal)</li>
+              <li>Auto Table of Contents (TOC)</li>
+              <li>Custom Running Headers &amp; `Page X of Y` Footers</li>
+              <li>Batch Folder Merge (`.md` folder → 1 `.docx`)</li>
+            </ul>
+            <a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://danialama.gumroad.com/l/rpqhss" target="_blank" rel="noopener">Unlock Lifetime Pro — $15 ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>DocSnap · 100% Local Developer Tool · <a href="/privacy.html">Privacy Policy</a> · Support: <a href="mailto:danialamangeldi28@gmail.com">danialamangeldi28@gmail.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>
